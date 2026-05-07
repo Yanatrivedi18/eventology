@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Event Details — Eventology</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <a href="index.html" style="text-decoration:none; color:inherit; display:flex; align-items:center; gap:0.5rem;">
+        <span class="brand-icon">◈</span>
+        <span class="brand-name">Eventology</span>
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">← Back to Events</a>
+    </div>
+  </nav>
+
+  <!-- ===== EVENT DETAIL ===== -->
+  <main class="detail-main">
+    <div class="container">
+
+      <!-- Loaded by JS -->
+      <div id="eventDetail" class="event-detail-wrap">
+        <!-- Skeleton -->
+        <div class="detail-skeleton">
+          <div class="skel skel-img"></div>
+          <div class="skel skel-title"></div>
+          <div class="skel skel-text"></div>
+          <div class="skel skel-text short"></div>
+        </div>
+      </div>
+
+      <!-- ===== REGISTRATION FORM ===== -->
+      <div class="register-section" id="registerSection" style="display:none;">
+        <div class="register-card">
+          <h2 class="register-title">Register for this Event</h2>
+          <p class="register-subtitle">Fill in your details and secure your spot!</p>
+
+        <div
+  class="success-msg"
+  id="successMsg"
+  style="display:none;"
+></div>
+
+          <form id="registerForm" novalidate>
+            <div class="form-group">
+              <label class="form-label">Full Name *</label>
+              <input type="text" id="regName" class="form-input" placeholder="e.g. Priya Sharma" required />
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email Address *</label>
+              <input type="email" id="regEmail" class="form-input" placeholder="you@college.edu" required />
+              <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Phone Number *</label>
+              <input type="tel" id="regPhone" class="form-input" placeholder="10-digit number" required />
+              <span class="field-error" id="phoneError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="registerBtn">
+              Register Now →
+            </button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>◈ Eventology &nbsp;·&nbsp; Built for college clubs</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/event-detail.js"></script>
+</body>
+</html>

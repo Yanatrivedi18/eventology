@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Eventology</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar admin-nav">
+    <div class="nav-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">Eventology <span class="admin-badge">Admin</span></span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">View Site</a>
+      <button class="nav-link logout-btn" id="logoutBtn">Logout</button>
+    </div>
+  </nav>
+
+  <!-- ===== DASHBOARD MAIN ===== -->
+  <main class="admin-main">
+    <div class="container">
+
+      <!-- Stats Row -->
+      <div class="stats-row">
+        <div class="stat-card">
+          <span class="stat-num" id="statEvents">0</span>
+          <span class="stat-label">Total Events</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statRegs">0</span>
+          <span class="stat-label">Registrations</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" id="statUpcoming">0</span>
+          <span class="stat-label">Upcoming</span>
+        </div>
+      </div>
+
+      <!-- Two Column Layout -->
+      <div class="admin-grid">
+
+        <!-- LEFT: Form -->
+        <section class="admin-form-section">
+          <div class="section-header">
+            <h2 class="section-title" id="formTitle">Add New Event</h2>
+            <button class="btn btn-ghost" id="cancelEdit" style="display:none;">Cancel</button>
+          </div>
+
+          <form id="eventForm" class="event-form" novalidate>
+            <input type="hidden" id="editingId" />
+
+            <div class="form-group">
+              <label class="form-label">Event Title *</label>
+              <input type="text" id="evTitle" class="form-input" placeholder="e.g. Techfest 2025" required />
+              <span class="field-error" id="titleError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Description *</label>
+              <textarea id="evDesc" class="form-input form-textarea" placeholder="What's this event about?" required></textarea>
+              <span class="field-error" id="descError"></span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date *</label>
+                <input type="date" id="evDate" class="form-input" required />
+                <span class="field-error" id="dateError"></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Time *</label>
+                <input type="time" id="evTime" class="form-input" required />
+                <span class="field-error" id="timeError"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Venue *</label>
+              <input type="text" id="evVenue" class="form-input" placeholder="e.g. Main Auditorium, Block A" required />
+              <span class="field-error" id="venueError"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Image URL <span class="optional">(optional)</span></label>
+              <input type="url" id="evImage" class="form-input" placeholder="https://example.com/image.jpg" />
+            </div>
+
+            <button type="submit" class="btn btn-primary" id="submitBtn">Add Event →</button>
+          </form>
+        </section>
+
+        <!-- RIGHT: Events List -->
+        <section class="admin-list-section">
+          <div class="section-header">
+            <h2 class="section-title">All Events</h2>
+            <span class="event-count" id="adminEventCount">0 events</span>
+          </div>
+
+          <div id="adminEventsContainer">
+            <!-- Filled by JS -->
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Confirm Delete Modal -->
+  <div class="modal-overlay" id="deleteModal" style="display:none;">
+    <div class="modal-box">
+      <h3>Delete Event?</h3>
+      <p>This action cannot be undone. All registrations for this event will also be deleted.</p>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="cancelDelete">Cancel</button>
+        <button class="btn btn-danger" id="confirmDelete">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>◈ Eventology Admin Panel</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

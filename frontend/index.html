@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eventology — College Club Events</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== NAVIGATION ===== -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">◈</span>
+      <span class="brand-name">Eventology</span>
+    </div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link active">Events</a>
+      <a href="admin-login.html" class="nav-link admin-btn">Admin ↗</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <header class="hero">
+    <div class="hero-bg-shapes">
+      <div class="shape shape-1"></div>
+      <div class="shape shape-2"></div>
+      <div class="shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Your campus, your events</p>
+      <h1 class="hero-title">Discover <em>Club Events</em><br/>That Matter</h1>
+      <p class="hero-subtitle">Browse, explore, and register for the latest college club events — all in one place.</p>
+    </div>
+  </header>
+
+  <!-- ===== SEARCH + FILTER ===== -->
+  <section class="filter-bar">
+    <div class="container">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" class="search-input" placeholder="Search events by title or venue…" />
+      </div>
+      <div class="filter-wrap">
+        <label class="filter-label">Filter by date:</label>
+        <input type="date" id="dateFilter" class="date-input" />
+        <button class="clear-btn" id="clearFilter">Clear</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EVENTS GRID ===== -->
+  <main class="main-content">
+    <div class="container">
+      <div class="section-header">
+        <h2 class="section-title">Upcoming Events</h2>
+        <span class="event-count" id="eventCount">Loading…</span>
+      </div>
+
+      <!-- Events are injected here by JS -->
+      <div class="events-grid" id="eventsGrid">
+        <!-- Skeleton loaders -->
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+        <div class="skeleton-card"></div>
+      </div>
+
+      <!-- Empty state -->
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">🎪</div>
+        <h3>No events found</h3>
+        <p>Try a different search or check back soon for new events.</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>◈ Eventology &nbsp;·&nbsp; Built for college clubs</p>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
